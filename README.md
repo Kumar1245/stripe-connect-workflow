@@ -13,7 +13,7 @@ Pixel-accurate recreation of the Stripe "Connect to existing systems" section us
 
 ```bash
 # 1. Clone the repo
-git clone <your-repo-url>
+git clone: https://github.com/Kumar1245/stripe-connect-workflow.git
 cd stripe-section
 
 # 2. Install dependencies
@@ -23,7 +23,7 @@ npm install
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) in your browser.
+Open [http://localhost:3000]:-https://stripe-connect-helv6dsmo-kumar1245s-projects.vercel.app/ in your browser.
 
 ## Build for Production
 

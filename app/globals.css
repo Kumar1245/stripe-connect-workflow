@@ -1,0 +1,35 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    background-color: #0a2540;
+    color: #c8d8f0;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+}
+
+@layer utilities {
+  .dashed-line {
+    border-style: dashed;
+    border-color: rgba(99, 91, 255, 0.4);
+  }
+  .node-box {
+    background: #1a3060;
+    border: 1px solid rgba(99, 91, 255, 0.35);
+    border-radius: 6px;
+  }
+  .node-box-bright {
+    background: #3d35a8;
+    border: 1px solid rgba(99, 91, 255, 0.6);
+    border-radius: 6px;
+  }
+  .dot-grid {
+    background-image: radial-gradient(circle, rgba(99, 91, 255, 0.18) 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+}

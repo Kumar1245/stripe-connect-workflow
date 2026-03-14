@@ -1,10 +1,17 @@
 'use client'
 
+import { useEffect, useState } from 'react'
+
 export default function ConnectSection() {
+  const [isVisible, setIsVisible] = useState(false)
+
+  useEffect(() => {
+    setIsVisible(true)
+  }, [])
+
   return (
     <section className="w-full max-w-[1200px] mx-auto px-4 sm:px-8 xl:px-0">
-      {/* Heading */}
-      <div className="mb-10 md:mb-16 max-w-2xl">
+      <div className={`mb-10 md:mb-16 max-w-2xl mx-auto text-center transition-all duration-700 ease-out transform ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
         <p className="text-[1.45rem] sm:text-[1.75rem] md:text-[2.1rem] leading-[1.38] font-medium">
           <span className="font-semibold text-white">Connect to existing systems.</span>{' '}
           <span className="text-[#7ab8f5]">
@@ -14,153 +21,285 @@ export default function ConnectSection() {
         </p>
       </div>
 
-      {/* Desktop diagram */}
       <div className="hidden md:block">
-        <DiagramFull />
+        <DiagramFull isVisible={isVisible} />
       </div>
 
-      {/* Mobile diagram */}
       <div className="block md:hidden">
-        <DiagramMobile />
+        <DiagramMobile isVisible={isVisible} />
       </div>
     </section>
   )
 }
 
-/* ───────────────────────────────────────────────────────
-   Desktop diagram
-─────────────────────────────────────────────────────── */
-function DiagramFull() {
+function DiagramFull({ isVisible }: { isVisible: boolean }) {
   return (
     <div
-      className="relative rounded-2xl overflow-hidden"
+      className="relative rounded-2xl overflow-hidden transition-all duration-1000 delay-200 ease-out transform"
       style={{ background: 'radial-gradient(ellipse at 50% 0%, #0f2347 0%, #08162b 60%)' }}
     >
       <DotGrid />
       <div className="relative z-10 py-12 px-8 lg:px-14 flex flex-col items-center gap-0">
 
-        {/* Row 1 – top system chips */}
-        <div className="flex items-center justify-center gap-2 lg:gap-3">
-          {['ERP', 'CRM', 'Subscriptions', 'Legacy billing', 'Booking system'].map((l) => (
-            <Chip key={l}>{l}</Chip>
+        <div className="flex items-center justify-center gap-2 lg:gap-3 transition-all duration-700 delay-300 transform">
+          {['ERP', 'CRM', 'Subscriptions', 'Legacy billing', 'Booking system'].map((l, i) => (
+            <div
+              key={l}
+              className="transition-all duration-500 ease-out transform"
+              style={{
+                opacity: isVisible ? 1 : 0,
+                transform: isVisible ? 'translateY(0)' : 'translateY(-20px)',
+                transitionDelay: `${400 + i * 100}ms`,
+              }}
+            >
+              <Chip>{l}</Chip>
+            </div>
           ))}
         </div>
 
-        {/* Row 2 – SDK / Stripe / Event Destinations */}
         <div className="w-full flex items-stretch mt-0">
-          {/* Left: SDK col */}
           <div className="flex flex-col items-center" style={{ width: 110 }}>
             <VLine h={32} />
-            <Chip>SDK</Chip>
+            <div
+              className="transition-all duration-500 ease-out transform"
+              style={{
+                opacity: isVisible ? 1 : 0,
+                transform: isVisible ? 'scale(1)' : 'scale(0.8)',
+                transitionDelay: '600ms',
+              }}
+            >
+              <Chip>SDK</Chip>
+            </div>
             <VLine h={32} />
           </div>
 
-          {/* Left H connector */}
           <div className="flex-1 flex items-center" style={{ paddingBottom: 4, marginTop: 32 + 18 }}>
             <HLine />
           </div>
 
-          {/* Stripe center */}
           <div className="flex flex-col items-center flex-shrink-0">
             <VLine h={32} />
-            <StripeBox />
+            <div
+              className="transition-all duration-700 ease-out transform"
+              style={{
+                opacity: isVisible ? 1 : 0,
+                transform: isVisible ? 'scale(1)' : 'scale(0.5)',
+                transitionDelay: '700ms',
+              }}
+            >
+              <StripeBox />
+            </div>
             <VLine h={32} />
           </div>
 
-          {/* Right H connector */}
           <div className="flex-1 flex items-center" style={{ paddingBottom: 4, marginTop: 32 + 18 }}>
             <HLine />
           </div>
 
-          {/* Right: Event Destinations col */}
           <div className="flex flex-col items-center" style={{ width: 155 }}>
             <VLine h={32} />
-            <Chip>Event Destinations</Chip>
+            <div
+              className="transition-all duration-500 ease-out transform"
+              style={{
+                opacity: isVisible ? 1 : 0,
+                transform: isVisible ? 'translateY(0)' : 'translateY(-20px)',
+                transitionDelay: '800ms',
+              }}
+            >
+              <Chip>Event Destinations</Chip>
+            </div>
             <VLine h={32} />
           </div>
         </div>
 
-        {/* Row 3 – App Marketplace / [Stripe center] / Data Pipeline */}
         <div className="w-full flex items-center -mt-[38px]">
-          {/* Left: icons + connector + App Marketplace */}
           <div className="flex items-center gap-2">
-            <AppIcons />
+            <div
+              className="transition-all duration-500 ease-out transform"
+              style={{
+                opacity: isVisible ? 1 : 0,
+                transform: isVisible ? 'translateX(0)' : 'translateX(-30px)',
+                transitionDelay: '900ms',
+              }}
+            >
+              <AppIcons />
+            </div>
             <HLineFixed w={20} />
-            <Chip>
-              <span className="flex items-center gap-1.5">
-                App Marketplace <ExtIcon />
-              </span>
-            </Chip>
+            <div
+              className="transition-all duration-500 ease-out transform"
+              style={{
+                opacity: isVisible ? 1 : 0,
+                transform: isVisible ? 'translateY(0)' : 'translateY(-20px)',
+                transitionDelay: '1000ms',
+              }}
+            >
+              <Chip>
+                <span className="flex items-center gap-1.5">
+                  App Marketplace <ExtIcon />
+                </span>
+              </Chip>
+            </div>
             <HLine />
           </div>
 
-          {/* Stripe placeholder */}
           <div style={{ width: 108 }} className="flex-shrink-0" />
 
-          {/* Right: Data Pipeline + connector + Snowflake */}
           <div className="flex items-center gap-2">
             <HLine />
-            <Chip>Data Pipeline</Chip>
+            <div
+              className="transition-all duration-500 ease-out transform"
+              style={{
+                opacity: isVisible ? 1 : 0,
+                transform: isVisible ? 'translateY(0)' : 'translateY(-20px)',
+                transitionDelay: '1100ms',
+              }}
+            >
+              <Chip>Data Pipeline</Chip>
+            </div>
             <HLineFixed w={20} />
-            <Snowflake />
+            <div
+              className="transition-all duration-500 ease-out transform"
+              style={{
+                opacity: isVisible ? 1 : 0,
+                transform: isVisible ? 'translateX(0)' : 'translateX(30px)',
+                transitionDelay: '1200ms',
+              }}
+            >
+              <Snowflake />
+            </div>
           </div>
         </div>
 
-        {/* Row 4 – Orchestration */}
         <div className="flex flex-col items-center mt-0">
-          <Chip className="px-8">Orchestration</Chip>
+          <div
+            className="transition-all duration-500 ease-out transform"
+            style={{
+              opacity: isVisible ? 1 : 0,
+              transform: isVisible ? 'scale(1)' : 'scale(0.8)',
+              transitionDelay: '1300ms',
+            }}
+          >
+            <Chip className="px-8">Orchestration</Chip>
+          </div>
           <FanSVG />
         </div>
 
-        {/* Row 5 – PSP nodes */}
         <div className="flex gap-3 -mt-1">
-          {[0, 1, 2, 3].map((i) => <Chip key={i}>PSP</Chip>)}
+          {[0, 1, 2, 3].map((i) => (
+            <div
+              key={i}
+              className="transition-all duration-500 ease-out transform"
+              style={{
+                opacity: isVisible ? 1 : 0,
+                transform: isVisible ? 'translateY(0)' : 'translateY(20px)',
+                transitionDelay: `${1400 + i * 100}ms`,
+              }}
+            >
+              <Chip>PSP</Chip>
+            </div>
+          ))}
         </div>
       </div>
     </div>
   )
 }
 
-/* ───────────────────────────────────────────────────────
-   Mobile diagram
-─────────────────────────────────────────────────────── */
-function DiagramMobile() {
+function DiagramMobile({ isVisible }: { isVisible: boolean }) {
   return (
     <div
-      className="relative rounded-2xl overflow-hidden"
+      className="relative rounded-2xl overflow-hidden transition-all duration-1000 delay-200 ease-out transform"
       style={{ background: 'radial-gradient(ellipse at 50% 0%, #0f2347 0%, #08162b 60%)' }}
     >
       <DotGrid />
       <div className="relative z-10 py-8 px-4 flex flex-col items-center gap-3">
         <div className="flex flex-wrap justify-center gap-2">
-          {['ERP', 'CRM', 'Subscriptions', 'Legacy billing', 'Booking system'].map((l) => (
-            <Chip key={l}>{l}</Chip>
+          {['ERP', 'CRM', 'Subscriptions', 'Legacy billing', 'Booking system'].map((l, i) => (
+            <div
+              key={l}
+              className="transition-all duration-500 ease-out transform"
+              style={{
+                opacity: isVisible ? 1 : 0,
+                transform: isVisible ? 'translateY(0)' : 'translateY(-10px)',
+                transitionDelay: `${300 + i * 80}ms`,
+              }}
+            >
+              <Chip>{l}</Chip>
+            </div>
           ))}
         </div>
         <VLine h={20} />
-        <Chip>SDK</Chip>
-        <VLine h={20} />
-        <StripeBox />
-        <VLine h={20} />
-        <div className="flex flex-wrap justify-center gap-2">
-          <Chip><span className="flex items-center gap-1">App Marketplace<ExtIcon /></span></Chip>
-          <Chip>Event Destinations</Chip>
-          <Chip>Data Pipeline</Chip>
+        <div
+          className="transition-all duration-500 ease-out transform"
+          style={{
+            opacity: isVisible ? 1 : 0,
+            transform: isVisible ? 'scale(1)' : 'scale(0.8)',
+            transitionDelay: '500ms',
+          }}
+        >
+          <Chip>SDK</Chip>
         </div>
         <VLine h={20} />
-        <Chip className="px-8">Orchestration</Chip>
+        <div
+          className="transition-all duration-500 ease-out transform"
+          style={{
+            opacity: isVisible ? 1 : 0,
+            transform: isVisible ? 'scale(1)' : 'scale(0.5)',
+            transitionDelay: '600ms',
+          }}
+        >
+          <StripeBox />
+        </div>
+        <VLine h={20} />
+        <div className="flex flex-wrap justify-center gap-2">
+          {[
+            { name: 'App Marketplace', icon: true, delay: 700 },
+            { name: 'Event Destinations', icon: false, delay: 800 },
+            { name: 'Data Pipeline', icon: false, delay: 900 },
+          ].map((item) => (
+            <div
+              key={item.name}
+              className="transition-all duration-500 ease-out transform"
+              style={{
+                opacity: isVisible ? 1 : 0,
+                transform: isVisible ? 'translateY(0)' : 'translateY(-10px)',
+                transitionDelay: `${item.delay}ms`,
+              }}
+            >
+              <Chip>{item.icon ? <span className="flex items-center gap-1">App Marketplace<ExtIcon /></span> : item.name}</Chip>
+            </div>
+          ))}
+        </div>
+        <VLine h={20} />
+        <div
+          className="transition-all duration-500 ease-out transform"
+          style={{
+            opacity: isVisible ? 1 : 0,
+            transform: isVisible ? 'scale(1)' : 'scale(0.8)',
+            transitionDelay: '1000ms',
+          }}
+        >
+          <Chip className="px-8">Orchestration</Chip>
+        </div>
         <VLine h={20} />
         <div className="flex gap-2">
-          {[0, 1, 2, 3].map((i) => <Chip key={i}>PSP</Chip>)}
+          {[0, 1, 2, 3].map((i) => (
+            <div
+              key={i}
+              className="transition-all duration-500 ease-out transform"
+              style={{
+                opacity: isVisible ? 1 : 0,
+                transform: isVisible ? 'translateY(0)' : 'translateY(10px)',
+                transitionDelay: `${1100 + i * 80}ms`,
+              }}
+            >
+              <Chip>PSP</Chip>
+            </div>
+          ))}
         </div>
       </div>
     </div>
   )
 }
-
-/* ───────────────────────────────────────────────────────
-   Atomic components
-─────────────────────────────────────────────────────── */
 
 function Chip({ children, className = '' }: { children: React.ReactNode; className?: string }) {
   return (
@@ -230,24 +369,20 @@ function AppIcons() {
       className="grid grid-cols-2 gap-[6px] p-[7px] rounded-xl flex-shrink-0"
       style={{ border: '1px dashed rgba(99,121,200,0.35)', background: 'rgba(10,22,40,0.55)' }}
     >
-      {/* Salesforce */}
       <div className="w-9 h-9 rounded-lg flex items-center justify-center" style={{ background: '#00a1e0' }}>
         <svg width="22" height="16" viewBox="0 0 50 35" fill="white">
           <path d="M20.9 5.3a8.4 8.4 0 0 1 6-2.5c3.3 0 6.2 1.8 7.7 4.6a6.3 6.3 0 0 1 2.4-.5 6.4 6.4 0 0 1 0 12.8H14a7 7 0 1 1 0-14 7 7 0 0 1 6.9-5.4z" />
         </svg>
       </div>
-      {/* N logo (Notion-style) */}
       <div className="w-9 h-9 rounded-lg flex items-center justify-center bg-white">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
           <rect width="24" height="24" fill="white" rx="2" />
           <path d="M6 18V6l2 .2 8 10.5V6.5h2V18l-2-.2L8 7.5V18H6z" fill="#1B1B1B" />
         </svg>
       </div>
-      {/* SAP */}
       <div className="w-9 h-9 rounded-lg flex items-center justify-center" style={{ background: '#0073be' }}>
         <span className="text-white font-bold text-[11px] tracking-tight">SAP</span>
       </div>
-      {/* Adobe */}
       <div className="w-9 h-9 rounded-lg flex items-center justify-center bg-[#ec1c24]">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="white">
           <path d="M13.966 22.624l-1.69-4.281H8.122l3.892-9.144 5.662 13.425zM.966 22.624L7.694 1.376h4.828L5.794 22.624zM18.306 1.376h4.828l-6.732 21.248h-4.828z" />
